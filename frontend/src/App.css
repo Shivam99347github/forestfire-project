@@ -1,0 +1,207 @@
+/* --- CSS Variables for consistent theming --- */
+:root {
+  --primary-color: #01780a; /* A deep, natural green */
+  --secondary-color: #007bff; /* A standard blue for actions */
+  --accent-color: #dc3545; /* A strong red for warnings/simulations */
+  --background-color: #f4f7f6; /* A very light, off-white green */
+  --text-color: #333333;
+  --border-color: #dee2e6;
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+
+/* --- Global Styles & Layout --- */
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+.app-header {
+  text-align: center;
+  padding: 2rem 1rem;
+  background-color: var(--primary-color);
+  color: white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  margin-top: 0.5rem;
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+.main-content {
+  flex-grow: 1; /* Ensures this section takes up available space */
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  gap: 2rem;
+}
+
+/* Responsive layout for larger screens */
+@media (min-width: 1024px) {
+  .main-content {
+    flex-direction: row;
+  }
+}
+
+/* --- Controls Panel (Left Side) --- */
+
+.controls-panel {
+  flex-basis: 350px; /* Default width */
+  flex-shrink: 0; /* Prevents shrinking */
+  background-color: #ffffff;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: var(--shadow-md);
+  height: fit-content; /* Panel only takes as much height as needed */
+}
+
+.controls-panel h2 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border-color);
+  color: var(--primary-color);
+}
+
+.input-group {
+  margin-bottom: 1.25rem;
+}
+
+.input-group label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.input-group input,
+.input-group select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(1, 120, 10, 0.2);
+}
+
+.button-group {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.button {
+  flex-grow: 1;
+  padding: 0.8rem 1rem;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.1s;
+}
+
+.button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.button:disabled {
+  background-color: #a0a0a0;
+  cursor: not-allowed;
+}
+
+.predict-btn {
+  background-color: var(--secondary-color);
+}
+
+.predict-btn:hover:not(:disabled) {
+  background-color: #0056b3;
+}
+
+.simulate-btn {
+  background-color: var(--accent-color);
+}
+
+.simulate-btn:hover:not(:disabled) {
+  background-color: #c82333;
+}
+
+/* --- Status Message Box --- */
+
+.status-message {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-radius: 4px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.status-message.info {
+  background-color: #e6f7ff;
+  border: 1px solid #91d5ff;
+  color: #0050b3;
+}
+
+.status-message.high-risk {
+  background-color: #fff1f0;
+  border: 1px solid #ffa39e;
+  color: #cf1322;
+}
+
+.status-message.low-risk {
+  background-color: #f6ffed;
+  border: 1px solid #b7eb8f;
+  color: #389e0d;
+}
+
+/* --- Map Container (Right Side) --- */
+
+.map-view-container {
+  flex-grow: 1;
+  min-height: 500px;
+  box-shadow: var(--shadow-md);
+  border-radius: 8px;
+  overflow: hidden; /* Ensures the map corners are rounded */
+}
+
+/* --- Footer --- */
+
+.app-footer {
+  text-align: center;
+  padding: 2rem;
+  margin-top: auto; /* Pushes footer to the bottom of the page */
+  background-color: #343a40; /* Dark background for contrast */
+  color: #f8f9fa; /* Light text color */
+  font-size: 0.9rem;
+}
+
+.footer-disclaimer {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  color: #adb5bd; /* Slightly muted color for disclaimer text */
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
